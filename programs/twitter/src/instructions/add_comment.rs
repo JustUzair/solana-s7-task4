@@ -41,19 +41,10 @@ pub struct AddCommentContext<'info> {
         init,
         space= 8 + Comment::INIT_SPACE,
         payer=comment_author,
-        // seeds=[b"","COMMENT_SEED".as_bytes(),comment_author.key.as_ref(),hash::hash(comment_content.as_bytes().as_ref())
-        // .to_bytes()
-        // .as_ref(),tweet.key().as_ref()],
-        seeds = [
-            COMMENT_SEED.as_bytes(),
-            comment_author.key().as_ref(),
-            hash::hash(comment_content.as_bytes()).as_ref(),
-            tweet.key().as_ref()
-        ],
+        seeds =[COMMENT_SEED.as_bytes(), comment_author.key().as_ref(), {hash::hash(comment_content.as_bytes()).to_bytes().as_ref()}, tweet.key().as_ref()],
         bump
     )]
     pub comment: Account<'info, Comment>,
-    #[account(mut)]
     pub tweet: Account<'info, Tweet>,
     pub system_program: Program<'info, System>,
 }
